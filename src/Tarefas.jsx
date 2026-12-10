@@ -1,22 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { useAuth0 } from "@auth0/auth0-react";
 import LoginButton from "./LoginButton";
-import LogoutButton from "./LogoutButton"
-
-type Tarefa = {
-    titulo: string
-    descricao: string
-}
-
-type Err = {
-    message: string
-}
+import LogoutButton from "./LogoutButton";
 
 const API_URL = "/api";
 const NAMESPACE = "https://social-insper.com/";
 
-export default function Tarefa() {
-  const [tarefas, setTarefas] = useState<Tarefa[]>([]);
+export default function Tarefas() {
+  const [tarefas, setTarefas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [formData, setFormData] = useState({
@@ -29,7 +20,20 @@ export default function Tarefa() {
   const [token, setToken] = useState("");
   const [isAdmin, setIsAdmin] = useState(false);
 
-  const { user, isAuthenticated, isLoading, getAccessTokenSilently } = useAuth0();
+  const {
+    user,
+    isAuthenticated,
+    isLoading,
+    getAccessTokenSilently,
+    error: authError
+} = useAuth0();
+
+console.log({
+    user,
+    isAuthenticated,
+    isLoading,
+    authError
+});
 
   useEffect(() => {
     const fetchTokenAndRoles = async () => {
@@ -268,7 +272,7 @@ export default function Tarefa() {
                         <span className="font-medium">Criada em:</span> {formatarData(tarefa.dataCriacao)}
                       </p>
                       <p className="text-gray-600">
-                        <span className="font-medium">Responsável:</span> {tarefa.emailResponsavel}
+                        <span className="font-medium">Responsável:</span> {tarefa.email}
                       </p>
                     </div>
 
